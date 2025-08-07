@@ -11,12 +11,16 @@ gem 'bootsnap', '>= 1.4.2', require: false
 
 # GraphQL
 gem 'graphql'
+gem 'webrick'
+gem 'graphiql-rails', '~> 1.4', '>= 1.4.8'
 
 # Accounting
 gem 'double_entry'
 
 # Interactor
 gem 'interactor-rails'
+
+gem 'jwt'
 
 group :development, :test do
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
