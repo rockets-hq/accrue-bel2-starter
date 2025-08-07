@@ -5,10 +5,10 @@ DoubleEntry.configure do |config|
   Money.locale_backend = :currency
   Money.rounding_mode = BigDecimal::ROUND_HALF_UP
 
-  # Dollar = Money::Currency.find('USD')
-  # config.default_currency = Dollar # this throws a NoMethodError, according to the docs, default currency is the same as the Money gem's default currency
+  Dollar = Money::Currency.find('USD')
+  Money.default_currency = Dollar
 
-  Money.default_currency = Money::Currency.find('USD')
+  # config.default_currency = Dollar # this throws a NoMethodError, according to the docs, default currency is the same as the Money gem's default currency
 
   # Use json(b) column in double_entry_lines table to store metadata instead of separate metadata table
   config.json_metadata = true
