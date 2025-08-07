@@ -26,4 +26,24 @@ DoubleEntry.configure do |config|
   #   transfers.define(from: :checking, to: :savings,  code: :deposit)
   #   transfers.define(from: :savings,  to: :checking, code: :withdraw)
   # end
+
+  config.define_accounts do |accounts|
+    user_scope = ->(user) do
+      raise 'not a User' unless user.class.name == 'User'
+      user.id
+    end
+
+    accounts.define(identifier: :primary, scope_identifier: user_scope, positive_only: true)
+    accounts.define(identifier: :outgoing, scope_identifier: user_scope)
+
+    accounts.define(identifier: :gift_card_revenue, positive_only: true)
+    accounts.define(identifier: :test_funding, positive_only: false) if Rails.env.test?
+  end
+
+  config.define_transfers do |transfers|
+    transfers.define(from: :primary, to: :outgoing, code: :gift_card_purchase)
+    transfers.define(from: :outgoing, to: :gift_card_revenue, code: :gift_card_fee)
+
+    transfers.define(from: :test_funding, to: :primary, code: :test_funding) if Rails.env.test?
+  end
 end
