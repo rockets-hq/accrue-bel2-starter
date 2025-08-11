@@ -22,7 +22,7 @@ module Mutations
       rescue => e
         Rails.logger.error "Mutation Error: #{e.message}"
         Rails.logger.error e.backtrace.join("\n")
-        raise
+        respond 500, error: { message: "Something went wrong, please try again later." }
       end
     end
 
@@ -38,7 +38,7 @@ module Mutations
     end
 
     def ensure_authorized!
-      respond 401, error: { message: "Unauthorized" } unless current_user
+      raise GraphQL::ExecutionError, "Unauthorized" unless current_user
     end
 
     private

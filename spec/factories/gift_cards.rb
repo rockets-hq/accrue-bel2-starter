@@ -15,13 +15,5 @@ FactoryBot.define do
       slug { "amazon-gift-card" }
       price { 2500 }
     end
-
-    trait :low_price do
-      price { 500 }
-    end
-
-    trait :high_price do
-      price { 25000 }
-    end
   end
 end

@@ -29,6 +29,6 @@ module Authentication
   end
 
   def require_authentication!
-    render json: { error: 'Authentication required' }, status: :unauthorized unless current_user
+    render json: { error: { message: 'Authentication required' } }, status: :unauthorized unless current_user
   end
 end

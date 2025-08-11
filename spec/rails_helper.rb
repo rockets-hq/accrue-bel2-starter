@@ -31,6 +31,7 @@ require 'rspec/rails'
 # If you are not using ActiveRecord, you can remove these lines.
 
 require "support/database_cleaner"
+require "support/graphql_spec_helper"
 
 begin
   ActiveRecord::Migration.maintain_test_schema!
@@ -49,6 +50,8 @@ RSpec.configure do |config|
   # examples within a transaction, remove the following line or assign false
   # instead of true.
   config.use_transactional_fixtures = true
+
+  config.include GraphQLSpecHelper
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
